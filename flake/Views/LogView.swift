@@ -31,15 +31,24 @@ struct LogView: View {
                 UIPasteboard.general.string = mgr.logOutput
             } label: {
                 // resorted to hstack bc Label() was making weird spacing in settings
-                HStack{
+                let c = HStack{
                     Image(systemName: "clipboard.fill")
                     Text("Copy")
                 }
                     .font(.system(size: 15))
                     .foregroundStyle(.white)
                     .padding(7)
-                    .glassEffect(.regular.tint(.purple).interactive())
-                    .padding(10)
+
+                if #available(iOS 19.0, *){
+                    c
+                        .glassEffect(.regular.tint(.purple).interactive())
+                        .padding(10)
+                // 18- fallback part 2
+                }else{
+                    c
+                        .background(Color.purple, in: Capsule())
+                        .padding(10)
+                }
             }
         }
     }

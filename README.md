@@ -21,12 +21,10 @@ A simple <a href="https://github.com/lostfnm/hotd0g">hotd0g</a> wallpaper applie
 
 <br>
 
-Supports **iOS 26.0-27.3RC**
+Supports **iOS 17.0-27.3**
 
 > [!WARNING]
-> This tool does NOT support iOS 18- yet.
->
-> Flake may not work with **paid developer certificates**, please use a free developer cert or livecontainer.
+> Flake may not work with **paid developer certificates**, please use a free developer cert (using your Apple account) or LiveContainer.
 
 <br>
 

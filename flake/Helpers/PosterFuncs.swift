@@ -49,13 +49,12 @@ public class PosterFuncs: ObservableObject {
                 }) {
                     descriptorhelper(url, name, descdir)
                 }
-                else if let parentDir = top.first(where: { folder in
-                    guard let contents = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) else {return false}
-                    return contents.contains {$0.lastPathComponent.lowercased() == "container"}
-                }),
-                let mpdir = try? FileManager.default.contentsOfDirectory(at: parentDir, includingPropertiesForKeys: nil).first(where: { $0.lastPathComponent.lowercased() == "container" }) {
-                    mercuryhelper(url, name, mpdir)
-                } else{
+                // checks for mp structure
+                else if let mpdir = FileManager.default.enumerator(at: temp, includingPropertiesForKeys: nil)?
+                    .compactMap({$0 as? URL})
+                    .first(where:{$0.lastPathComponent.lowercased() == "com.apple.mercuryposter" && $0.hasDirectoryPath && !$0.pathComponents.contains("__MACOSX")})
+                {mercuryhelper(url, name, mpdir)}
+                else{
                     print("[IW] can't import wallpaper, your wallpaper is most likely misconfigured.")
                 }
 
@@ -131,6 +130,7 @@ public class PosterFuncs: ObservableObject {
                 // moves content into parent
                 let final = fold.appendingPathComponent(UUID().uuidString, isDirectory: true)
                 try FileManager.default.moveItem(at: folder, to: final)
+                if #available(iOS 27, *){ClownfishFor27(final, name)}
                 randomizeWPIds(final)
                 refresh()
                 print("[DE] imported \(name)")
@@ -238,6 +238,43 @@ public class PosterFuncs: ObservableObject {
         return true
     }
     
+    // MARK: CF/ClownfishFor27
+    func ClownfishFor27(_ descrURL: URL, _ name: String){
+        let versdir = descrURL.appendingPathComponent("versions", isDirectory: true)
+        do{
+            let versdirs = try FileManager.default.contentsOfDirectory(at: versdir, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])
+                .filter{$0.hasDirectoryPath}
+
+            for versdir in versdirs{
+                let contents = versdir.appendingPathComponent("contents", isDirectory: true)
+                guard FileManager.default.fileExists(atPath: contents.path) else{continue}
+                let target = contents.appendingPathComponent("7420.Clownfish-393w-852h@3x~iphone.wallpaper")
+                
+                let items = try FileManager.default.contentsOfDirectory(at: contents, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])
+                for item in items{
+                    let ext = item.pathExtension
+                    guard ["wallpaper", "iphone"].contains(ext.lowercased()) else{continue}
+                    // rename .wallpaper folder to clownfish so depth is fixed
+                    if item.lastPathComponent == target.lastPathComponent{continue}
+                    // incase already clownfish
+                    if FileManager.default.fileExists(atPath: target.path){
+                        print("[CF] \(name) is already clownfish")
+                        continue
+                    }
+                    try FileManager.default.moveItem(at: item, to: target)
+                    print("[CF] converted \(name)")
+                }
+                // need to replace plist value or else no loady :(
+                guard FileManager.default.fileExists(atPath: target.path) else{continue}
+                let userinfo = contents.appendingPathComponent("com.apple.posterkit.provider.contents.userInfo")
+                setPlistValAndWrite(userinfo, key: "wallpaperRepresentingFileName", value: "7420.Clownfish-393w-852h@3x~iphone.wallpaper")
+            }
+            
+        }catch{
+            print("[CF] can't convert \(name) to clownfish: \(error.localizedDescription)")
+        }
+    }
+    
     //the following is stolen from lung. thanks!!!
     // MARK: DE/randomizeWPIds
     private func randomizeWPIds(_ descrURL: URL) {
@@ -265,7 +302,7 @@ public class PosterFuncs: ObservableObject {
         }
     }
     
-    // MARK: DE/setPlistValAndWrite
+    // MARK: PV/setPlistValAndWrite
     private func setPlistValAndWrite(_ url: URL, key: String, value: Any) {
         do {
             guard let data = FileManager.default.contents(atPath: url.path),
@@ -278,7 +315,7 @@ public class PosterFuncs: ObservableObject {
             }
             try newData.write(to: url)
         } catch {
-            print("(pb) failed to update plist: \(error.localizedDescription)")
+            print("[PV] failed to update plist: \(error.localizedDescription)")
         }
     }
     // end of stealing from lung

@@ -39,7 +39,7 @@ struct SettingsView: View {
                 Section(header: Text("PosterBoard Settings")){
                     
                     Button("Reset Collections",role: .destructive){
-                        _=wf.reachContainers(skipcheck: true)
+                        _=wf.reachContainers()
                         let e = mgr.pbpath + mgr.pbextension
                         let dir = URL(fileURLWithPath: e, isDirectory: true)
                         do{

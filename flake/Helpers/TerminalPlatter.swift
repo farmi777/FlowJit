@@ -12,10 +12,22 @@ var terminalRad: CGFloat {
 }
 
 struct TerminalPlatter: ViewModifier {
+    private let s = RoundedRectangle(cornerRadius: 30, style: .continuous)
     func body(content: Content) -> some View {
-        content
-            .frame(height: 250)
-            .glassEffect(in:.rect(cornerRadius:30))
+        if #available(iOS 19.0, *){
+            content
+                .frame(height: 250)
+                .glassEffect(in: s)
+        }else{
+            // ios 18- fallback
+            content
+                .frame(height: 250)
+                .background(.ultraThinMaterial, in: s)
+                .overlay(s
+                        .strokeBorder(.white.opacity(0.15), lineWidth: 1)
+                        .allowsHitTesting(false)
+                )
+        }
     }
 }
 #Preview{

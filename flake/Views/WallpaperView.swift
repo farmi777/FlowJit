@@ -136,7 +136,7 @@ struct Walls: View{
                     .cornerRadius(40)
                     .overlay(alignment: .bottom){
                         Button(action: download){
-                            HStack{
+                            let c = HStack{
                                 VStack{
                                     Text(wall.name)
                                         .multilineTextAlignment(.leading)
@@ -160,8 +160,18 @@ struct Walls: View{
                             }
                                 .padding(.horizontal)
                                 .foregroundStyle(.white)
-                                .glassEffect(.regular.interactive())
-                                .padding()
+                            
+
+                            if #available(iOS 19.0, *){
+                                c
+                                    .glassEffect(.regular.interactive())
+                                    .padding()
+                            // 18- fallback part 3
+                            }else{
+                                c
+                                    .background(in: Capsule())
+                                    .padding()
+                            }
                         }
                     }
         }

@@ -17,7 +17,10 @@ public class d0gFuncs{
     func connect() {
         let r = asDict(hd_connect())
         connected = r.bool("ok")
-        print("connect: ok=\(connected) control=\(r["control"] ?? "?")")
+        // bc flooding logs and such
+        if r["control"] as! String != "reused"{
+            print("connect: ok=\(connected) control=\(r["control"] ?? "?")")
+        }
     }
 	
     // really the only func that changed,,

@@ -15,23 +15,30 @@ struct WorseView: View {
     @State public var importing = false
     @State public var whichpop: whichpop?
     @State private var applyactive: applydone? = nil
+    @State public var applying = false
+    @State public var status = "Apply"
     var body: some View {
         NavigationStack{
             
             Form{
-                Section(header: Text("Version 1.2.0")){
+                Section(header: Text("Version 1.2.1")){
                     Button("Import"){
                         importing=true
                     }
                     
-                    Button("Apply"){
-                        let doit = qf.checkimports()
-                        if doit == true{
-                            applyactive = .success
-                        } else if doit == false{
-                            applyactive = .error
+                    Button(status){
+                        status = "Applying..."
+                        applying = true
+                        Task{
+                            let doit = await Task.detached(priority: .userInitiated) {
+                                await qf.checkimports()
+                            }.value
+                            status = "Apply"
+                            applying = false
+                            applyactive = doit ? .success : .error
                         }
                     }
+                    .disabled(qf.imports.isEmpty || applying)
                     .alert(item: $applyactive) { alert in
                         switch alert {
                         case .success:
