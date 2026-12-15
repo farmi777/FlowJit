@@ -2,7 +2,7 @@
 
 <img src="https://github.com/squairdev/Flake/blob/main/Flake.png" alt="Flake" width="120"/>
 
-A simple <a href="https://github.com/lostfnm/hotd0g">hotd0g</a> wallpaper applier.
+A simple <a href="https://github.com/rooootdev/blobswap/tree/main/blobswap/exploit">blobswap</a> wallpaper applier.
 
 <p align="left">
   <a href="https://discord.gg/24zYDQhtCd">
@@ -44,11 +44,10 @@ Supports **iOS 17.0-27.3**
 
 ### Credits:
 
-- <a href="https://github.com/lostfnm/hotd0g">lost</a>. Discovering the exploit.
-- <a href="https://github.com/jailbreakdotparty">jailbreakdotparty</a>. Log UI.
-- <a href="https://github.com/rooootdev">roooot</a>. File picker fix and in-app credits UI.
-- <a href="https://github.com/leminlimez">leminlimez</a>. A lot of the wallpaper explorer's backend and rendering.
-- <a href="https://github.com/SerStars">SerStars</a>. Wallpaper repo.
+- <a href="https://github.com/rooootdev">roooot</a> + <a href="https://github.com/lostfnm/hotd0g">lost</a>. The exploit + root for making credits UI
+- <a href="https://github.com/jailbreakdotparty">jailbreakdotparty</a>. Log UI and some blobswap functions
+- <a href="https://github.com/leminlimez">leminlimez</a>. A lot of the wallpaper explorer's backend and rendering
+- <a href="https://github.com/SerStars">SerStars</a>. Wallpaper repo
 - <a href="https://github.com/fytuf">fytuf</a>. Making the Logo!
 
 <br>

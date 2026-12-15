@@ -11,6 +11,7 @@ import UniformTypeIdentifiers
 @main
 struct flakeApp: App {
     init(){
+        print("iOS \(UIDevice.current.systemVersion), Flake v\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown")")
         // thanks rooootdev
         let fixMethod = class_getInstanceMethod(UIDocumentPickerViewController.self, #selector(UIDocumentPickerViewController.fix_init(forOpeningContentTypes:asCopy:)))!
         let origMethod = class_getInstanceMethod(UIDocumentPickerViewController.self, #selector(UIDocumentPickerViewController.init(forOpeningContentTypes:asCopy:)))!
@@ -29,6 +30,28 @@ struct flakeApp: App {
         } catch{
             print("[SD] can't make wallpaper dir: \(error.localizedDescription)")
         }
+        
+        // sees if carrier exists
+        Man.shared.isStatus = true
+        Man.shared.status = "Loading..."
+        Task{
+            if let c = UserDefaults.standard.value(forKey: "carrier") as? Data{
+                // re sets it bc it regens
+                bs_set_carrier(c)
+            }else{
+                // makes helper
+                let curl = docsurl.appendingPathComponent(".Helper-Do-Not-Delete")
+                try? FileManager.default.createDirectory(at: curl, withIntermediateDirectories: true)
+                
+                // sets carrier and makes sure it works
+                let res = Blobswap().setCarrier(curl)
+                if !res{
+                    print("[SC] can't set carrier, this is probably because of the way you installed Flake. try installing with SideStore or LiveContainer.")
+                }
+            }
+        }
+        Man.shared.status = "Apply"
+        Man.shared.isStatus = false
     }
     var body: some Scene {
         WindowGroup {

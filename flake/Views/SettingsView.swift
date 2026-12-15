@@ -10,7 +10,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.dismiss) var dismiss
     @State public var qf = PosterFuncs()
-    @State public var wf = d0gFuncs()
+    @State public var wf = Blobswap()
     @StateObject private var mgr = Man.shared
     var body: some View {
         NavigationStack{
@@ -25,21 +25,17 @@ struct SettingsView: View {
                     TextField("PosterBoard Container Path", text: $mgr.pbpath, axis: .vertical).lineLimit(2)
                     
                     Button("Update Path"){
-                        if mgr.pbpath == ""{
-                            UserDefaults.standard.removeObject(forKey: "com.apple.PosterBoard")
-                            return
-                        }
                         wf.save("com.apple.PosterBoard", mgr.pbpath)
                     }.disabled(mgr.pbpath.isEmpty)
                     
                     Button("Fetch Path"){
-                        _=wf.reachContainers(skipcheck: true)
+                        _=wf.findContainer(true)
                     }
                 }
                 Section(header: Text("PosterBoard Settings")){
                     
                     Button("Reset Collections",role: .destructive){
-                        _=wf.reachContainers()
+                        _=wf.findContainer()
                         let e = mgr.pbpath + mgr.pbextension
                         let dir = URL(fileURLWithPath: e, isDirectory: true)
                         do{
@@ -53,7 +49,7 @@ struct SettingsView: View {
                     }.disabled(mgr.pbpath.isEmpty)
                     
                     Button("Reset MercuryPoster",role: .destructive){
-                        _=wf.reachContainers()
+                        _=wf.findContainer()
                         let e = mgr.pbpath + mgr.mpextension
                         let dir = URL(fileURLWithPath: e, isDirectory: true)
                         do{
@@ -75,9 +71,8 @@ struct SettingsView: View {
                 }
                 Section(header: Text("Credits")){
                     CreditsView(name: "Squair", url: "https://github.com/squairdev", desc: "Main developer")
-                    CreditsView(name: "lost", url: "https://github.com/lostfnm", desc: "Hotd0g exploit")
-                    CreditsView(name: "jailbreakdotparty", url: "https://github.com/jailbreakdotparty", desc: "Logs")
-                    CreditsView(name: "roooot", url: "https://github.com/rooootdev", desc: "File picker fix & credits UI")
+                    CreditsView(name: "roooot", url: "https://github.com/rooootdev", desc: "Blobswap exploit, credits UI")
+                    CreditsView(name: "jailbreakdotparty", url: "https://github.com/jailbreakdotparty", desc: "Logs, and some Blobswap functions")
                     CreditsView(name: "leminlimez", url: "https://github.com/leminlimez", desc: "A lot of the wallpaper explorer's backend and rendering")
                     CreditsView(name: "SerStars", url: "https://github.com/SerStars", desc: "Wallpaper repo")
                 }

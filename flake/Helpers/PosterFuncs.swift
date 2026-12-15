@@ -12,7 +12,7 @@ import Combine
 
 public class PosterFuncs: ObservableObject {
     static let shared = PosterFuncs()
-    let wf = d0gFuncs()
+    let wf = Blobswap()
     let mgr = Man.shared
     @Published var imports: [imported] = []
     
@@ -163,9 +163,9 @@ public class PosterFuncs: ObservableObject {
         for wrapper in list() {
             let inner: [URL]
             do{
-                let e = wf.reachContainers()
+                let e = wf.getRW()
                 if e == false{
-                    print("[LC] can't check imports, reachContainers returned false")
+                    print("[LC] can't check imports, failed to rw")
                     return false
                 }
                 // gets content of wrapper

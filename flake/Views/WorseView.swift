@@ -12,33 +12,33 @@ import UniformTypeIdentifiers
 struct WorseView: View {
     static let shared = WorseView()
     @ObservedObject var qf = PosterFuncs.shared
+    @StateObject private var mgr = Man.shared
     @State public var importing = false
     @State public var whichpop: whichpop?
     @State private var applyactive: applydone? = nil
     @State public var applying = false
-    @State public var status = "Apply"
     var body: some View {
         NavigationStack{
             
             Form{
-                Section(header: Text("Version 1.2.1")){
+                Section(header: Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown")")){
                     Button("Import"){
                         importing=true
                     }
                     
-                    Button(status){
-                        status = "Applying..."
+                    Button(mgr.status){
+                        mgr.status = "Applying..."
                         applying = true
                         Task{
                             let doit = await Task.detached(priority: .userInitiated) {
                                 await qf.checkimports()
                             }.value
-                            status = "Apply"
+                            mgr.status = "Apply"
                             applying = false
                             applyactive = doit ? .success : .error
                         }
                     }
-                    .disabled(qf.imports.isEmpty || applying)
+                    .disabled(qf.imports.isEmpty || applying || mgr.isStatus)
                     .alert(item: $applyactive) { alert in
                         switch alert {
                         case .success:

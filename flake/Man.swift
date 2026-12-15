@@ -12,6 +12,8 @@ import UniformTypeIdentifiers
 final class Man: ObservableObject {
     static let shared = Man()
     @Published var logOutput = ""
+    @Published var isStatus = false
+    @Published var status = "Apply"
     
     @Published var pbpath = ""
     @Published var apppath = URL(fileURLWithPath: "/private/var/mobile/Containers/Data/Application")

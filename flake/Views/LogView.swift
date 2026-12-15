@@ -43,11 +43,13 @@ struct LogView: View {
                     c
                         .glassEffect(.regular.tint(.purple).interactive())
                         .padding(10)
+                        .opacity(0.5)
                 // 18- fallback part 2
                 }else{
                     c
                         .background(Color.purple, in: Capsule())
                         .padding(10)
+                        .opacity(0.6)
                 }
             }
         }
