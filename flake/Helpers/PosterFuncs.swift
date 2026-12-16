@@ -163,6 +163,7 @@ public class PosterFuncs: ObservableObject {
         for wrapper in list() {
             let inner: [URL]
             do{
+                _=wf.findContainer(true)
                 let e = wf.getRW()
                 if e == false{
                     print("[LC] can't check imports, failed to rw")
