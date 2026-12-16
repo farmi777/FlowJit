@@ -1,61 +1,53 @@
-# Flake
+# FlowJit
 
-<img src="https://github.com/squairdev/Flake/blob/main/Flake.png" alt="Flake" width="120"/>
+<img src="https://github.com" alt="FlowJit" width="120"/>
 
-A simple <a href="https://github.com/rooootdev/blobswap/tree/main/blobswap/exploit">blobswap</a> wallpaper applier.
+Удобный установщик кастомных и живых обоев (`.tendies`) для iOS от **[@farmideveloper](https://t.me)** на базе эксплойта `blobswap` / `hotd0g`.
 
 <p align="left">
-  <a href="https://discord.gg/24zYDQhtCd">
-    <img src="https://img.shields.io/badge/Discord-Join%20the%20Server-7289DA.svg" alt="Discord Server">
+  <a href="https://t.me">
+    <img src="https://shields.io" alt="Telegram Chat">
   </a>
-  <a href="https://github.com/squairdev/Flake/stargazers">
-    <img src="https://img.shields.io/github/stars/squairdev/Flake?style=social" alt="GitHub stars">
+  <a href="https://t.me">
+    <img src="https://shields.io" alt="Contact">
   </a>
-  <a href="https://github.com/squairdev/Flake/issues">
-    <img src="https://img.shields.io/github/issues/squairdev/Flake" alt="GitHub issues">
+  <a href="https://github.com">
+    <img src="https://shields.io" alt="GitHub stars">
   </a>
-  <a href="https://github.com/squairdev/Flake/releases">
-    <img src="https://img.shields.io/github/downloads/squairdev/Flake/total" alt="Total downloads">
+  <a href="https://github.com">
+    <img src="https://shields.io" alt="Total downloads">
   </a>
 </p>
 
 <br>
 
-Supports **iOS 17.0-27.3**
+Поддерживает **iOS 17.0 – 27.3**
 
 > [!WARNING]
-> Flake may not work with **paid developer certificates**, please use a free developer cert (using your Apple account) or LiveContainer.
+> **FlowJit** может некорректно работать с **платными сертификатами разработчика** — для стабильной работы используйте бесплатную подпись через личный Apple ID (SideStore / AltStore) или **LiveContainer**.
 
 <br>
 
-### What's to come:
+### Возможности и планы (FlowJit):
 
-- [ ] Haptics
-
-- [x] Wallpaper Browser
-
-- [ ] Overall code cleanup
-
-- [ ] Video importing
-
-- [ ] Improved error handling
-
-- [ ] More?
+- [x] Импорт и установка живых обоев `.tendies`
+- [x] Встроенный каталог обоев (Wallpaper Browser)
+- [x] Удалённые новости и баннеры от `@farmideveloper`
+- [ ] Виброотклик (Haptics)
+- [ ] Импорт видео-обоев
+- [ ] Расширенные настройки интерфейса
 
 <br>
 
-### Credits:
+### Разработка и благодарности (Credits):
 
-- <a href="https://github.com/rooootdev">roooot</a> + <a href="https://github.com/lostfnm/hotd0g">lost</a>. The exploit + root for making credits UI
-- <a href="https://github.com/jailbreakdotparty">jailbreakdotparty</a>. Log UI, Alertinator and some blobswap functions
-- <a href="https://github.com/leminlimez">leminlimez</a>. A lot of the wallpaper explorer's backend and rendering
-- <a href="https://github.com/SerStars">SerStars</a>. Wallpaper repo
-- <a href="https://github.com/fytuf">fytuf</a>. Making the Logo!
+- **[@farmideveloper](https://github.com/farmi777)** — форк, брендинг **FlowJit**, интерфейс и поддержка
+- <a href="https://github.com/squairdev/Flake">squairdev</a> — оригинальная база проекта Flake
+- <a href="https://github.com/rooootdev">roooot</a> и <a href="https://github.com/lostfnm/hotd0g">lost</a> — эксплойты `blobswap` и `hotd0g`
+- <a href="https://github.com/jailbreakdotparty">jailbreakdotparty</a> — логи и обработка ошибок
+- <a href="https://github.com/leminlimez">leminlimez</a> — рендеринг и бэкенд каталога обоев
+- <a href="https://github.com/SerStars">SerStars</a> — база обоев
 
 <br>
 
-### Contributing
-
-Please read <a href="https://github.com/squairdev/Flake/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>!
-
-##### *psst... this wasn't made with ai!*
+##### *Developed & maintained by @farmideveloper*
