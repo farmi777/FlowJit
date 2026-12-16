@@ -66,6 +66,7 @@ class Blobswap {
             }
         }else{
             print("[RW] can't access Applications. this is probably because of the way you installed Flake. try installing with SideStore or LiveContainer.")
+            Alertinator.shared.alert(title: "Couldn't setup Flake", body: "A crucial part of Flake failed. This is probably because of the way you installed it. Please use something like SideStore or LiveContainer.")
         }
         return false
     }
@@ -79,6 +80,7 @@ class Blobswap {
             return true
         }catch{
             print("[SC] can't set carrier: \(error.localizedDescription)")
+            Alertinator.shared.alert(title: "Couldn't setup Flake", body: "A crucial part of Flake failed. This is probably because of the way you installed it. Please use something like SideStore or LiveContainer.")
             return false
         }
     }

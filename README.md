@@ -38,6 +38,8 @@ Supports **iOS 17.0-27.3**
 
 - [ ] Video importing
 
+- [ ] Improved error handling
+
 - [ ] More?
 
 <br>
@@ -45,7 +47,7 @@ Supports **iOS 17.0-27.3**
 ### Credits:
 
 - <a href="https://github.com/rooootdev">roooot</a> + <a href="https://github.com/lostfnm/hotd0g">lost</a>. The exploit + root for making credits UI
-- <a href="https://github.com/jailbreakdotparty">jailbreakdotparty</a>. Log UI and some blobswap functions
+- <a href="https://github.com/jailbreakdotparty">jailbreakdotparty</a>. Log UI, Alertinator and some blobswap functions
 - <a href="https://github.com/leminlimez">leminlimez</a>. A lot of the wallpaper explorer's backend and rendering
 - <a href="https://github.com/SerStars">SerStars</a>. Wallpaper repo
 - <a href="https://github.com/fytuf">fytuf</a>. Making the Logo!
