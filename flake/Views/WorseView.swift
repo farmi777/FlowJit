@@ -1,13 +1,13 @@
-//
-//  Worse.swift
-//  flake
-//
-//  Created by Squair on 2026-11-02.
-//
-
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
+
+struct PromoConfig: Codable {
+    let badge: String
+    let title: String
+    let subtitle: String
+    let url: String
+}
 
 struct WorseView: View {
     static let shared = WorseView()
@@ -17,19 +17,57 @@ struct WorseView: View {
     @State public var whichpop: whichpop?
     @State private var applyactive: applydone? = nil
     @State public var applying = false
+    
+    // Реклама @farmideveloper по умолчанию
+    @State private var promo = PromoConfig(
+        badge: "DEV • @farmideveloper",
+        title: "FlowJit by @farmideveloper",
+        subtitle: "Кастомные обои .tendies, софт и апдейты в Telegram",
+        url: "https://t.me"
+    )
+    
+    // Ссылка для удалённой смены рекламы через GitHub
+    private let promoURL = "https://githubusercontent.com"
+    
     var body: some View {
-        NavigationStack{
-            
-            Form{
-                Section(header: Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown")")){
-                    Button("Import"){
-                        importing=true
+        NavigationStack {
+            Form {
+                // ВЕРХНИЙ РЕКЛАМНЫЙ БАННЕР @farmideveloper
+                Section {
+                    if let link = URL(string: promo.url) {
+                        Link(destination: link) {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(promo.badge)
+                                        .font(.caption2.bold())
+                                        .foregroundStyle(.blue)
+                                    Text(promo.title)
+                                        .font(.headline)
+                                        .foregroundStyle(.primary)
+                                    Text(promo.subtitle)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "arrow.up.right.circle.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(.blue)
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
+                }
+                
+                // УПРАВЛЕНИЕ ОБОЯМИ
+                Section(header: Text("FlowJit • Версия \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")")) {
+                    Button("Импорт обоев (.tendies)") {
+                        importing = true
                     }
                     
-                    Button(mgr.status){
-                        mgr.status = "Applying..."
+                    Button(mgr.status) {
+                        mgr.status = "Применение..."
                         applying = true
-                        Task{
+                        Task {
                             let doit = await Task.detached(priority: .userInitiated) {
                                 await qf.checkimports()
                             }.value
@@ -38,102 +76,121 @@ struct WorseView: View {
                             applyactive = doit ? .success : .error
                         }
                     }
-                    .disabled(qf.imports.isEmpty || applying || mgr.isStatus)
+                    .disabled(qf.imports.isEmpty || applying || mgr.isstatus)
                     .alert(item: $applyactive) { alert in
                         switch alert {
                         case .success:
                             return Alert(
-                                title: Text("Applied successfully!"),
-                                message: Text("Once you click the button below, an app will open. Please close it from your app switcher (do not swipe out of it normally)."),
+                                title: Text("Успешно применено!"),
+                                message: Text("Нажмите кнопку ниже, чтобы открыть PosterBoard и выбрать обои."),
                                 dismissButton: .default(
-                                    Text("Open PosterBoard"),
+                                    Text("Открыть PosterBoard"),
                                     action: {
-                                        if let cls = NSClassFromString("LSApplicationWorkspace") as? NSObject.Type,
-                                           let workspace = cls.perform(NSSelectorFromString("defaultWorkspace"))?.takeUnretainedValue() as? NSObject{
-                                            _ = workspace.perform(NSSelectorFromString("openApplicationWithBundleID:"), with: "com.apple.PosterBoard")
-                                           }
+                                        if let cls = NSClassFromString("LSApplicationWorkspace") as? NSObject.Type {
+                                            let workspace = cls.perform(NSSelectorFromString("defaultWorkspace"))?.takeUnretainedValue() as? NSObject
+                                            _ = workspace?.perform(NSSelectorFromString("openApplicationWithBundleID:"), with: "com.apple.PosterBoard")
+                                        }
                                     }
                                 )
                             )
                         case .error:
                             return Alert(
-                                title: Text("Error Applying Wallpaper(s)"),
-                                message: Text("Something went wrong while applying! Please check the logs."),
-                                dismissButton: .default(Text("Dismiss"))
+                                title: Text("Ошибка применения"),
+                                message: Text("Не удалось применить обои. Проверьте логи в настройках."),
+                                dismissButton: .default(Text("ОК"))
                             )
                         }
                     }
                 }
-                Section(header: Text("Imported Wallpapers")) {
-                    
-                    // a very shitty implementation
-                    if qf.imports.isEmpty{
-                        Text("None imported :(")
+                
+                // СПИСОК ИМПОРТИРОВАННЫХ ОБОЕВ
+                Section(header: Text("Импортированные обои")) {
+                    if qf.imports.isEmpty {
+                        Text("Пока пусто :(")
                             .foregroundStyle(.secondary)
-                    }else{
-                        ForEach(qf.imports){item in
-                            Text(item.names)
+                    } else {
+                        ForEach(qf.imports) { item in
+                            Text(item.name)
                         }
-                        .onDelete{offsets in
-                            for i in offsets{
+                        .onDelete { offsets in
+                            for i in offsets {
                                 qf.deleteimported(qf.imports[i])
                             }
                         }
                     }
                 }
-                .fileImporter(isPresented: $importing, allowedContentTypes: [.item]){result in
-                    qf.importwall(result)
+                
+                // НИЖНИЙ БЛОК ССЫЛОК @farmideveloper
+                Section(header: Text("Разработчик @farmideveloper"), footer: Text("Powered by FlowJit • @farmideveloper")) {
+                    Link(destination: URL(string: "https://t.me")!) {
+                        Label("Telegram-чат (@farmideveloper)", systemImage: "paperplane.fill")
+                    }
+                    Link(destination: URL(string: "https://github.com/farmi777")!) {
+                        Label("GitHub автора (farmi777)", systemImage: "chevron.left.forwardslash.chevron.right")
+                    }
+                    Link(destination: URL(string: "https://t.me")!) {
+                        Label("Купить рекламу / Связь с @farmideveloper", systemImage: "megaphone.fill")
+                    }
                 }
             }
-            .onAppear{qf.refresh()}
-            Spacer()
-            
-                .fileImporter(isPresented: $importing, allowedContentTypes: [.zip,.tendies]){
-                    result in
-                        qf.importwall(result)
-                }
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(){
-                            whichpop = .settings
-                        }label: {
-                            Image(systemName: "gear")
-                        }
-                    }
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button(){
-                            whichpop = .explore
-                        }label: {
-                            Image(systemName: "safari")
-                        }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.zip, .tendies]) { result in
+                qf.importwall(result)
+            }
+            .onAppear {
+                qf.refresh()
+            }
+            .task {
+                await loadRemotePromo()
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        whichpop = .settings
+                    } label: {
+                        Image(systemName: "gear")
                     }
                 }
-                .popover(item: $whichpop){e in
-                    switch e {
-                    case .settings:
-                        SettingsView()
-                    case .explore:
-                        WallpaperView()
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        whichpop = .explore
+                    } label: {
+                        Image(systemName: "safari")
                     }
                 }
-                .navigationTitle("Flake")
+            }
+            .popover(item: $whichpop) { e in
+                switch e {
+                case .settings:
+                    SettingsView()
+                case .explore:
+                    WallpaperView()
+                }
+            }
+            .navigationTitle("FlowJit")
         }
     }
+    
+    private func loadRemotePromo() async {
+        guard let url = URL(string: promoURL),
+              let (data, _) = try? await URLSession.shared.data(from: url),
+              let decoded = try? JSONDecoder().decode(PromoConfig.self, from: data) else { return }
+        self.promo = decoded
+    }
 }
-enum applydone: Identifiable{
+
+enum applydone: Identifiable {
     case success
     case error
-    var id: Self {self}
+    var id: Self { self }
 }
 
 enum whichpop: Identifiable {
     case settings
     case explore
-    
-    var id: Self {self}
+    var id: Self { self }
 }
 
-extension UTType{
+extension UTType {
     static let tendies = UTType(filenameExtension: "tendies", conformingTo: .zip)!
 }
 
