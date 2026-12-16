@@ -1,0 +1,34 @@
+name: Build FlowJit IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Flake.app
+        run: |
+          xcodebuild -project Flake.xcodeproj \
+            -scheme Flake \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package FlowJit.ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/Flake.app Payload/
+          zip -r FlowJit.ipa Payload
+
+      - name: Upload FlowJit.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlowJit-IPA
+          path: FlowJit.ipa
