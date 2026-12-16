@@ -7,10 +7,14 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Fix Deployment Target for Cloud Xcode
+        run: |
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 26.5;/IPHONEOS_DEPLOYMENT_TARGET = 17.0;/g' Flake.xcodeproj/project.pbxproj
 
       - name: Build Flake.app
         run: |
@@ -19,7 +23,9 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
 
       - name: Package FlowJit.ipa
         run: |
