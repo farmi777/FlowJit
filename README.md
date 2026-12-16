@@ -14,7 +14,7 @@ A simple <a href="https://github.com/rooootdev/blobswap/tree/main/blobswap/explo
   <a href="https://github.com/squairdev/Flake/issues">
     <img src="https://img.shields.io/github/issues/squairdev/Flake" alt="GitHub issues">
   </a>
-  <a href="https://github.com/squairdev/Flake/issues">
+  <a href="https://github.com/squairdev/Flake/releases">
     <img src="https://img.shields.io/github/downloads/squairdev/Flake/total" alt="Total downloads">
   </a>
 </p>
@@ -53,5 +53,9 @@ Supports **iOS 17.0-27.3**
 - <a href="https://github.com/fytuf">fytuf</a>. Making the Logo!
 
 <br>
+
+### Contributing
+
+Please read <a href="https://github.com/squairdev/Flake/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>!
 
 ##### *psst... this wasn't made with ai!*
